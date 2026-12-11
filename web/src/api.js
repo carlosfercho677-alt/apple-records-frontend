@@ -32,3 +32,24 @@ export async function obtenerEdicionesAlbum(id) {
 
   return respuesta.json()
 }
+
+export async function obtenerFormatos() {
+
+  const respuesta = await fetch(`${API_URL}/formatos`)
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudieron cargar los formatos.')
+  }
+
+  return respuesta.json()
+}
+
+export async function obtenerEdicionesFormato(id) {
+  const respuesta = await fetch(`${API_URL}/formatos/${id}/ediciones`)
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudieron cargar los álbumes de este formato.')
+  }
+
+  return respuesta.json()
+}
