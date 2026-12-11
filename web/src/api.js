@@ -71,3 +71,25 @@ export async function crearAlbum(album) {
 
   return respuesta.json()
 }
+
+export async function actualizarAlbum(id, album) {
+  const respuesta = await fetch(`${API_URL}/albums/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(album),
+  })
+
+  if (respuesta.status === 404) {
+    throw new Error('Álbum no encontrado.')
+  }
+
+  if (respuesta.status === 422) {
+    throw new Error('Revisa los datos del álbum antes de guardarlo.')
+  }
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudieron guardar los cambios.')
+  }
+
+  return respuesta.json()
+}

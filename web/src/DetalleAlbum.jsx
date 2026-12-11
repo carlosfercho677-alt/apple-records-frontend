@@ -45,6 +45,12 @@ export default function DetalleAlbum() {
       {ficha?.id === id && ficha.album && (
         <section className="mt-4">
           <h1 className="text-3xl font-bold">{ficha.album.titulo}</h1>
+          <Link
+  to={`/albums/${ficha.album.id}/editar`}
+  className="my-2 inline-block rounded bg-green-800 px-4 py-2 text-white"
+>
+  Editar álbum
+</Link>
           <p>{ficha.album.artista}</p>
           <p className="text-gray-600">
             {ficha.album.anio} · {ficha.album.genero}
