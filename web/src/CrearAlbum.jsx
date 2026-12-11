@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { crearAlbum } from './api.js'
+import { crearAlbum, actualizarAlbum } from './api.js'
 
 const estiloCampo = 'mt-1 block w-full rounded border border-gray-400 p-2'
 
-export default function CrearAlbum() {
+export default function CrearAlbum({ albumInicial = null }) {
   const navigate = useNavigate()
   const [guardando, setGuardando] = useState(false)
   const [error, setError] = useState('')
@@ -30,8 +30,13 @@ export default function CrearAlbum() {
     setGuardando(true)
 
     try {
-      await crearAlbum(album)
-      navigate('/')
+      if (albumInicial) {
+  await actualizarAlbum(albumInicial.id, album)
+  navigate(`/albums/${albumInicial.id}`)
+} else {
+  await crearAlbum(album)
+  navigate('/')
+}
     } catch (fallo) {
       setError(fallo.message)
       setGuardando(false)
@@ -41,26 +46,33 @@ export default function CrearAlbum() {
   return (
     <main className="mx-auto max-w-lg p-6">
       <Link to="/" className="text-green-800 underline">← Volver al catálogo</Link>
-      <h1 className="my-4 text-3xl font-bold">Añadir álbum</h1>
+      <h1 className="my-4 text-3xl font-bold">
+  {albumInicial ? 'Editar álbum' : 'Añadir álbum'}
+</h1>
 
       <form onSubmit={guardar} className="grid gap-4">
         <label>Título
-          <input name="titulo" required className={estiloCampo} />
-        </label>
-        <label>Artista
-          <input name="artista" required className={estiloCampo} />
-        </label>
-        <label>Año
-          <input name="anio" type="number" step="1" required className={estiloCampo} />
-        </label>
-        <label>Género
-          <input name="genero" required className={estiloCampo} />
-        </label>
-        <label>URL de la portada (opcional)
-          <input name="portada_url" type="url" className={estiloCampo} />
-        </label>
+  <input name="titulo" defaultValue={albumInicial?.titulo ?? ''} required className={estiloCampo} />
+</label>
 
-        {error && <p role="alert" className="text-red-700">{error}</p>}
+<label>Artista
+  <input name="artista" defaultValue={albumInicial?.artista ?? ''} required className={estiloCampo} />
+</label>
+
+<label>Año
+  <input name="anio" type="number" step="1" defaultValue={albumInicial?.anio ?? ''} required className={estiloCampo} />
+</label>
+
+<label>Género
+  <input name="genero" defaultValue={albumInicial?.genero ?? ''} required className={estiloCampo} />
+</label>
+
+<label>URL de la portada (opcional)
+  <input name="portada_url" type="url" defaultValue={albumInicial?.portada_url ?? ''} className={estiloCampo} />
+</label>
+ 
+
+{error && <p role="alert" className="text-red-700">{error}</p>}
 
         <button disabled={guardando} className="rounded bg-green-800 p-2 text-white disabled:opacity-60">
           {guardando ? 'Guardando…' : 'Guardar álbum'}
