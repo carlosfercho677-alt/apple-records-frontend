@@ -25,6 +25,12 @@ export default function Catalogo() {
   return (
     <main className="p-6">
       <h1 className="text-3xl font-bold">Catálogo de álbumes</h1>
+      <Link
+  to="/albums/nuevo"
+  className="my-4 inline-block rounded bg-green-800 px-4 py-2 text-white"
+>
+  + Añadir álbum
+</Link>
 
       {error && <p role="alert">{error}</p>}
       {!error && albums === null && <p>Cargando álbumes…</p>}

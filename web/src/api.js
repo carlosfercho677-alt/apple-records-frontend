@@ -53,3 +53,21 @@ export async function obtenerEdicionesFormato(id) {
 
   return respuesta.json()
 }
+
+export async function crearAlbum(album) {
+  const respuesta = await fetch(`${API_URL}/albums`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(album),
+  })
+
+  if (respuesta.status === 422) {
+    throw new Error('Revisa los datos del álbum antes de guardarlo.')
+  }
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudo guardar el álbum.')
+  }
+
+  return respuesta.json()
+}
