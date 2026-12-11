@@ -1,0 +1,34 @@
+const API_URL = import.meta.env.VITE_API_URL
+
+export async function obtenerAlbums() {
+  const respuesta = await fetch(`${API_URL}/albums`)
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudo cargar el catálogo de álbumes.')
+  }
+
+  return respuesta.json()
+}
+export async function obtenerAlbum(id) {
+  const respuesta = await fetch(`${API_URL}/albums/${id}`)
+
+  if (respuesta.status === 404) {
+    throw new Error('Álbum no encontrado.')
+  }
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudieron cargar los datos del álbum.')
+  }
+
+  return respuesta.json()
+}
+
+export async function obtenerEdicionesAlbum(id) {
+  const respuesta = await fetch(`${API_URL}/albums/${id}/ediciones`)
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudieron cargar las ediciones del álbum.')
+  }
+
+  return respuesta.json()
+}
