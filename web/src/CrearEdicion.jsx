@@ -38,10 +38,15 @@ export default function CrearEdicion({ albumId, onCreada }) {
   }
 
   return (
-    <form onSubmit={guardar} className="mt-4 space-y-3 rounded-lg border p-4">
+    <form onSubmit={guardar} className="mt-8 space-y-5 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
       <h3 className="text-lg font-bold">Añadir edición</h3>
 
-      <select name="formato_id" required className="w-full rounded border p-2">
+      <select
+  name="formato_id"
+  aria-label="Formato"
+  required
+  className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-100"
+>
         <option value="">Selecciona un formato</option>
 
         {formatos.map((formato) => (
@@ -59,7 +64,7 @@ export default function CrearEdicion({ albumId, onCreada }) {
           min="0"
           step="0.01"
           required
-          className="w-full rounded border p-2"
+          className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-100"
         />
       </label>
 
@@ -71,7 +76,7 @@ export default function CrearEdicion({ albumId, onCreada }) {
           min="0"
           step="1"
           required
-          className="w-full rounded border p-2"
+          className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-100"
         />
       </label>
 
