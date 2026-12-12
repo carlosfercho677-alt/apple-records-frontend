@@ -1,70 +1,56 @@
 import { useEffect, useState } from 'react'
-import { obtenerAlbums } from './api.js'
 import { Link } from 'react-router-dom'
+import { obtenerAlbums } from './api.js'
+import TarjetaAlbum from './TarjetaAlbum.jsx'
 
 export default function Catalogo() {
-  const [albums, setAlbums] = useState(null)
+  const [albums, setAlbums] = useState([])
+  const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
 
   useEffect(() => {
-    let activo = true
-
     obtenerAlbums()
-      .then((datos) => {
-        if (activo) setAlbums(datos)
-      })
-      .catch(() => {
-        if (activo) setError('No se pudo cargar el catálogo de álbumes.')
-      })
-
-    return () => {
-      activo = false
-    }
+      .then(setAlbums)
+      .catch(() => setError('No se pudo cargar el catálogo.'))
+      .finally(() => setCargando(false))
   }, [])
 
   return (
-    <main className="p-6">
-      <h1 className="text-3xl font-bold">Catálogo de álbumes</h1>
-      <Link
-  to="/albums/nuevo"
-  className="my-4 inline-block rounded bg-green-800 px-4 py-2 text-white"
->
-  + Añadir álbum
-</Link>
+    <main className="mx-auto max-w-7xl px-6 py-10">
 
-      {error && <p role="alert">{error}</p>}
-      {!error && albums === null && <p>Cargando álbumes…</p>}
-      {albums?.length === 0 && <p>El catálogo está vacío.</p>}
-      <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-  {albums?.map((album) => (
-    <li key={album.id} className="overflow-hidden rounded-lg border border-gray-200">
-      {album.portada_url ? (
-        <img
-          src={album.portada_url}
-          alt={`Portada de ${album.titulo}`}
-          className="aspect-square w-full object-contain"
-        />
-      ) : (
-        <div className="flex aspect-square items-center justify-center bg-green-50 text-green-800">
-          Sin portada
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-green-900">
+            Catálogo de álbumes
+          </h1>
+
+          <p className="mt-2 text-gray-600">
+            Descubre la colección de Apple Records.
+          </p>
         </div>
+
+        <Link
+          to="/albums/nuevo"
+          className="rounded-lg bg-green-800 px-5 py-3 font-medium text-white hover:bg-green-900"
+        >
+          + Añadir álbum
+        </Link>
+      </div>
+
+      {cargando && <p>Cargando álbumes...</p>}
+
+      {error && <p role="alert" className="text-red-700">{error}</p>}
+
+      {!cargando && !error && albums.length === 0 && (
+        <p>No hay álbumes disponibles.</p>
       )}
 
-      <div className="p-4">
-        <h2 className="text-lg font-bold">
-  <Link to={`/albums/${album.id}`} className="hover:underline">
-    {album.titulo}
-  </Link>
-</h2>
-     
-        <p>{album.artista}</p>
-        <p className="text-sm text-gray-600">{album.anio}</p>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {albums.map((album) => (
+          <TarjetaAlbum key={album.id} album={album} />
+        ))}
       </div>
-    </li>
-  ))}
-</ul>
 
-      
     </main>
   )
 }

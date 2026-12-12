@@ -1,60 +1,68 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { obtenerEdicionesFormato, obtenerFormatos } from './api.js'
+import { useParams } from 'react-router-dom'
+import { obtenerFormatos, obtenerEdicionesFormato } from './api.js'
+import TarjetaAlbum from './TarjetaAlbum.jsx'
 
 export default function PaginaFormato() {
   const { id } = useParams()
-  const [pagina, setPagina] = useState(null)
+  const [resultado, setResultado] = useState(null)
 
   useEffect(() => {
     let activo = true
 
-    async function cargarPagina() {
-      try {
-        const [formatos, ediciones] = await Promise.all([
-          obtenerFormatos(),
-          obtenerEdicionesFormato(id),
-        ])
+    Promise.all([
+      obtenerFormatos(),
+      obtenerEdicionesFormato(id),
+    ])
+      .then(([formatos, albums]) => {
+        const formato = formatos.find((f) => String(f.id) === id)
 
-        const formato = formatos.find((item) => String(item.id) === id)
-        if (!formato) throw new Error('Formato no encontrado.')
+        if (activo) {
+          setResultado({ id, formato, albums })
+        }
+      })
+      .catch(() => {
+        if (activo) {
+          setResultado({ id, error: 'No se pudieron cargar los álbumes.' })
+        }
+      })
 
-        if (activo) setPagina({ id, nombre: formato.nombre, ediciones })
-      } catch (fallo) {
-        if (activo) setPagina({ id, error: fallo.message })
-      }
-    }
-
-    cargarPagina()
     return () => {
       activo = false
     }
   }, [id])
 
-  if (pagina?.id !== id) return <p className="p-6">Cargando álbumes…</p>
-  if (pagina.error) return <p role="alert" className="p-6">{pagina.error}</p>
+  if (!resultado || resultado.id !== id) {
+    return <p className="p-6">Cargando álbumes...</p>
+  }
+
+  if (resultado.error || !resultado.formato) {
+    return (
+      <p className="p-6 text-red-700">
+        {resultado.error || 'Formato no encontrado.'}
+      </p>
+    )
+  }
 
   return (
-    <main className="p-6">
-      <h1 className="text-3xl font-bold">Álbumes en {pagina.nombre}</h1>
+    <main className="mx-auto max-w-7xl px-6 py-10">
+      <h1 className="text-3xl font-bold text-green-900">
+        Álbumes en {resultado.formato.nombre}
+      </h1>
 
-      {pagina.ediciones.length === 0 && (
-        <p className="mt-4">Todavía no hay álbumes en este formato.</p>
+      <p className="mb-8 mt-2 text-gray-600">
+        Explora los álbumes disponibles en este formato.
+      </p>
+
+      {resultado.albums.length === 0 && (
+        <p>No hay álbumes en este formato.</p>
       )}
 
-      <ul className="mt-4 space-y-3">
-        {pagina.ediciones.map((edicion) => (
-          <li key={edicion.id}>
-            <Link
-              to={`/albums/${edicion.album_id}`}
-              className="font-bold text-green-800 underline"
-            >
-              {edicion.titulo}
-            </Link>
-            <p>{edicion.artista} · {edicion.anio}</p>
-          </li>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {resultado.albums.map((album) => (
+          <TarjetaAlbum key={album.id} album={album} />
         ))}
-      </ul>
+      </div>
     </main>
   )
 }
