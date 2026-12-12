@@ -107,3 +107,42 @@ export async function eliminarAlbum(id) {
     throw new Error('No se pudo eliminar el álbum.')
   }
 }
+export async function crearEdicion(edicion) {
+  const respuesta = await fetch(`${API_URL}/ediciones`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(edicion),
+  })
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudo crear la edición.')
+  }
+
+  return respuesta.json()
+}
+
+export async function actualizarEdicion(id, edicion) {
+  const respuesta = await fetch(`${API_URL}/ediciones/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(edicion),
+  })
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudo actualizar la edición.')
+  }
+
+  return respuesta.json()
+}
+
+export async function eliminarEdicion(id) {
+  const respuesta = await fetch(`${API_URL}/ediciones/${id}`, {
+    method: 'DELETE',
+  })
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudo eliminar la edición.')
+  }
+
+  return respuesta.json()
+}
