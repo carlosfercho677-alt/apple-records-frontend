@@ -49,9 +49,9 @@ export default function DetalleAlbum() {
   to={`/albums/${ficha.album.id}/editar`}
   className="my-2 inline-block rounded bg-green-800 px-4 py-2 text-white"
 >
-  Editar álbum
-  <BotonEliminarAlbum album={ficha.album} />
+ Editar álbum
 </Link>
+<BotonEliminarAlbum album={ficha.album} />
           <p>{ficha.album.artista}</p>
           <p className="text-gray-600">
             {ficha.album.anio} · {ficha.album.genero}
