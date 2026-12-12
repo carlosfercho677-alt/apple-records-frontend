@@ -93,3 +93,17 @@ export async function actualizarAlbum(id, album) {
 
   return respuesta.json()
 }
+
+export async function eliminarAlbum(id) {
+  const respuesta = await fetch(`${API_URL}/albums/${id}`, {
+    method: 'DELETE',
+  })
+
+  if (respuesta.status === 404) {
+    throw new Error('Álbum no encontrado.')
+  }
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudo eliminar el álbum.')
+  }
+}

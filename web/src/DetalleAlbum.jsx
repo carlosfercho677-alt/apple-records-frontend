@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { obtenerAlbum, obtenerEdicionesAlbum } from './api.js'
-
+import BotonEliminarAlbum from './BotonEliminarAlbum.jsx'
 const euros = new Intl.NumberFormat('es-ES', {
   style: 'currency',
   currency: 'EUR',
@@ -50,6 +50,7 @@ export default function DetalleAlbum() {
   className="my-2 inline-block rounded bg-green-800 px-4 py-2 text-white"
 >
   Editar álbum
+  <BotonEliminarAlbum album={ficha.album} />
 </Link>
           <p>{ficha.album.artista}</p>
           <p className="text-gray-600">
