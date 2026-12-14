@@ -20,12 +20,12 @@ export default function Catalogo() {
 
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-green-900">
+          <h1 className="text-3xl font-bold text-black">
             Catálogo de álbumes
           </h1>
 
           <p className="mt-2 text-gray-600">
-            Descubre la colección de Apple Records.
+            Descubre y gestiona la colección musical de Apple Records.
           </p>
         </div>
 

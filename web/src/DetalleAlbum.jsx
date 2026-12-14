@@ -14,6 +14,7 @@ const euros = new Intl.NumberFormat('es-ES', {
 export default function DetalleAlbum() {
   const { id } = useParams()
   const [ficha, setFicha] = useState(null)
+  const [mostrarFormulario, setMostrarFormulario] = useState(false)
 
   useEffect(() => {
     let activo = true
@@ -57,26 +58,26 @@ export default function DetalleAlbum() {
         <p className="mt-6 text-red-700">{ficha.error}</p>
       ) : (
         <>
-          <section className="mt-6 grid gap-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm md:grid-cols-2">
+          <section className="mt-8 grid items-center gap-8 md:grid-cols-[240px_1fr]">
 
             {ficha.album.portada_url ? (
               <img
                 src={ficha.album.portada_url}
                 alt={`Portada de ${ficha.album.titulo}`}
-                className="aspect-square w-full rounded-xl object-cover"
+                className="w-full max-w-[240px] rounded-sm object-contain"
               />
             ) : (
-              <div className="flex aspect-square items-center justify-center rounded-xl bg-green-50 text-7xl text-green-800">
+              <div className="flex aspect-square max-w-[240px] items-center justify-center rounded-lg bg-green-50 text-5xl text-green-800">
                 ♫
               </div>
             )}
 
-            <div className="flex flex-col justify-center">
-              <h1 className="text-4xl font-bold text-green-900">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900">
                 {ficha.album.titulo}
               </h1>
 
-              <p className="mt-3 text-xl text-gray-700">
+              <p className="mt-2 text-xl">
                 {ficha.album.artista}
               </p>
 
@@ -84,7 +85,7 @@ export default function DetalleAlbum() {
                 {ficha.album.anio} · {ficha.album.genero}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <Link
                   to={`/albums/${id}/editar`}
                   className="rounded-lg bg-green-800 px-4 py-2 text-white"
@@ -98,10 +99,75 @@ export default function DetalleAlbum() {
 
           </section>
 
-          <section className="mt-10">
-            <h2 className="text-2xl font-bold text-green-900">
-              Ediciones disponibles
-            </h2>
+          <section className="mt-12">
+
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-2xl font-bold text-gray-900">
+                Ediciones disponibles
+              </h2>
+
+              <button
+                type="button"
+                aria-expanded={mostrarFormulario}
+                onClick={() => setMostrarFormulario(!mostrarFormulario)}
+                className="rounded-lg bg-green-800 px-4 py-2 text-white hover:bg-green-900"
+              >
+                {mostrarFormulario ? 'Cancelar' : '+ Añadir edición'}
+              </button>
+            </div>
+
+            <div className="overflow-x-auto rounded-lg">
+              <table className="w-full min-w-[600px] text-left">
+
+                <thead className="bg-gray-200 text-sm">
+                  <tr>
+                    <th className="w-1/4 p-3">Formato</th>
+                    <th className="w-1/4 p-3">Precio</th>
+                    <th className="w-1/4 p-3">Stock</th>
+                    <th className="w-1/4 p-3">Acciones</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {ficha.ediciones.map((edicion) => (
+                    <tr key={edicion.id} className="border-b border-gray-100">
+
+                      <td className="p-3">{edicion.formato}</td>
+
+                      <td className="p-3">
+                        {euros.format(edicion.precio)}
+                      </td>
+
+                      <td className="p-3">
+                        {edicion.stock === 0 ? (
+                          <span className="font-bold text-red-700">
+                            Agotado
+                          </span>
+                        ) : edicion.stock}
+                      </td>
+
+                      <td className="p-3">
+                        <div className="flex flex-wrap items-start gap-4">
+
+                          <EditarEdicion
+                            edicion={edicion}
+                            onActualizada={refrescarEdiciones}
+                          />
+
+                          <EliminarEdicion
+                            edicion={edicion}
+                            onEliminada={refrescarEdiciones}
+                          />
+
+                        </div>
+                      </td>
+
+                    </tr>
+                  ))}
+                </tbody>
+
+              </table>
+            </div>
 
             {ficha.ediciones.length === 0 && (
               <p className="mt-4 text-gray-600">
@@ -109,43 +175,16 @@ export default function DetalleAlbum() {
               </p>
             )}
 
-            <ul className="mt-4 grid gap-4 md:grid-cols-2">
-              {ficha.ediciones.map((edicion) => (
-                <li
-                  key={edicion.id}
-                  className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
-                >
-                  <h3 className="text-xl font-bold">
-                    {edicion.formato}
-                  </h3>
+            {mostrarFormulario && (
+              <CrearEdicion
+                albumId={ficha.album.id}
+                onCreada={async () => {
+                  await refrescarEdiciones()
+                  setMostrarFormulario(false)
+                }}
+              />
+            )}
 
-                  <p className="mt-2 text-2xl font-bold text-green-800">
-                    {euros.format(edicion.precio)}
-                  </p>
-
-                  <p className={edicion.stock === 0 ? 'text-red-700' : 'text-gray-600'}>
-                    {edicion.stock === 0
-                      ? 'Agotada'
-                      : `Stock disponible: ${edicion.stock}`}
-                  </p>
-
-                  <EditarEdicion
-                    edicion={edicion}
-                    onActualizada={refrescarEdiciones}
-                  />
-
-                  <EliminarEdicion
-                    edicion={edicion}
-                    onEliminada={refrescarEdiciones}
-                  />
-                </li>
-              ))}
-            </ul>
-
-            <CrearEdicion
-              albumId={ficha.album.id}
-              onCreada={refrescarEdiciones}
-            />
           </section>
         </>
       )}
