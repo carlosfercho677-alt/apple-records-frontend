@@ -38,7 +38,7 @@ export default function CrearEdicion({ albumId, onCreada }) {
   }
 
   return (
-    <form onSubmit={guardar} className="mt-8 space-y-5 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <form data-edicion="crear" onSubmit={guardar} className="mt-8 space-y-5 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
       <h3 className="text-lg font-bold">Añadir edición</h3>
 
       <select

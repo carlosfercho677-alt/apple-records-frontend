@@ -1,0 +1,54 @@
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.pantalla {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(var(--tonos));
+}
+
+[data-fondo="catalogo"] { --tonos: #f6f1ea, #f1eae1 60%, #ebe2d6; }
+[data-fondo="formato"]  { --tonos: #edf3f7, #e4ecf4 60%, #d8e4ef; }
+[data-fondo="detalle"]  { --tonos: #f8f0f1, #f3e6e8 60%, #ecdadd; }
+[data-fondo="nuevo"]    { --tonos: #fbf2eb, #f8e9de 60%, #f2decf; }
+[data-fondo="editar"]   { --tonos: #fbf6e7, #f7efd6 60%, #f2e6c6; }
+
+/* Las ediciones se gestionan sin salir del detalle del álbum. */
+[data-fondo="detalle"]:has([data-edicion="crear"]) {
+  --tonos: #f3f3f3, #ebebed 60%, #dfe0e3;
+}
+
+[data-fondo="detalle"]:has([data-edicion="editar"]) {
+  --tonos: #f3f0f8, #ece7f4 60%, #e3ddee;
+}
+
+/* En el flujo de la página: no tapa los controles ni las últimas tarjetas. */
+.paso-de-cebra {
+  --ancho: min(46vw, 16.6rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: min(92%, 82.5rem);
+  height: calc(var(--ancho) * 92 / 320);
+  margin: auto auto 1rem;
+  background: url('./assets/abbey-road.png') center / contain no-repeat;
+}
+
+[data-fondo="catalogo"] .paso-de-cebra {
+  --ancho: min(42vw, 9.5rem);
+}
+
+.paso-de-cebra::before,
+.paso-de-cebra::after {
+  content: "";
+  width: calc((100% - var(--ancho)) / 2 - 0.6rem);
+  height: 1px;
+  background: #8494a5;
+  position: relative;
+  top: 78.26%;
+}

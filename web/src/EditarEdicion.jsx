@@ -41,7 +41,7 @@ export default function EditarEdicion({ edicion, onActualizada }) {
   }
 
   return (
-    <form onSubmit={guardar} className="mt-3 space-y-3">
+    <form data-edicion="editar" onSubmit={guardar} className="mt-3 space-y-3">
       <label className="block">
         Precio (€)
         <input
