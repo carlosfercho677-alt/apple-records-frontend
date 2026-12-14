@@ -1,0 +1,109 @@
+header:has(+ .pantalla .pagina-edicion),
+.pagina-edicion {
+  font-family: Arial, sans-serif;
+}
+
+.pagina-edicion {
+  --columna: clamp(11rem, 17.36vw, 15.625rem);
+  --alto: clamp(3rem, 4.17vw, 3.75rem);
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 3vw, 2.75rem) clamp(1.5rem, 4.17vw, 3.75rem);
+  color: #141414;
+}
+
+.pagina-edicion h1 {
+  font-size: clamp(1.75rem, 2.92vw, 2.625rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  margin-bottom: clamp(2rem, 3.2vw, 2.875rem);
+}
+
+.pagina-edicion form {
+  display: grid;
+  gap: clamp(1.5rem, 2.78vw, 2.5rem);
+  max-width: 71.875rem;
+  margin-left: min(2.78vw, 2.5rem);
+  font-size: clamp(1rem, 1.53vw, 1.375rem);
+}
+
+.pagina-edicion label {
+  display: grid;
+  grid-template-columns: var(--columna) minmax(0, 1fr);
+  align-items: center;
+  font-weight: 600;
+}
+
+.pagina-edicion :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  height: var(--alto);
+  padding-inline: clamp(0.875rem, 1.67vw, 1.5rem);
+  background-color: #f6f6f6;
+  border: 1px solid #b5b5b5;
+  border-radius: 0.5rem;
+  font-weight: 400;
+  font-size: clamp(1rem, 1.46vw, 1.3125rem);
+}
+
+.pagina-edicion select {
+  appearance: none;
+  padding-right: 3.25rem;
+  background-image:
+    linear-gradient(60deg, transparent 50%, #111 50%),
+    linear-gradient(-60deg, transparent 50%, #111 50%);
+  background-repeat: no-repeat;
+  background-size: 0.6em 0.8em;
+  background-position: right 1.65em center, right 1.05em center;
+}
+
+@media (forced-colors: active) {
+  .pagina-edicion select { appearance: auto; background-image: none; }
+}
+
+.pagina-edicion select:invalid { color: #646970; }
+.pagina-edicion option { color: #141414; }
+.pagina-edicion :focus-visible { outline: 3px solid #166534; outline-offset: 3px; }
+
+.acciones-edicion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  margin-left: var(--columna);
+  margin-top: clamp(0.25rem, 1.39vw, 1.25rem);
+}
+
+.acciones-edicion button {
+  width: clamp(10rem, 15.28vw, 13.75rem);
+  min-height: var(--alto);
+  font-size: clamp(1rem, 1.39vw, 1.25rem);
+  font-weight: 600;
+  border-radius: 0.55rem;
+  cursor: pointer;
+}
+
+/* En estas dos vistas el encabezado coincide con el marco de 1440 de Figma. */
+@media (min-width: 60rem) {
+  header:has(+ .pantalla .pagina-edicion) > div {
+    max-width: 90rem;
+    min-height: min(7.64vw, 6.875rem);
+    padding-inline: min(1.81vw, 1.625rem) min(6vw, 5.4rem);
+  }
+
+  header:has(+ .pantalla .pagina-edicion) img {
+    width: min(4.17vw, 3.75rem);
+    height: auto;
+  }
+
+  header:has(+ .pantalla .pagina-edicion) span { font-size: min(2.78vw, 2.5rem); }
+  header:has(+ .pantalla .pagina-edicion) nav {
+    font-size: min(1.81vw, 1.625rem);
+    gap: min(1.67vw, 1.5rem);
+  }
+}
+
+@media (max-width: 42rem) {
+  .pagina-edicion form, .acciones-edicion { margin-left: 0; }
+  .pagina-edicion label { grid-template-columns: 1fr; gap: 0.5rem; }
+  .acciones-edicion button { flex: 1 1 9rem; }
+}

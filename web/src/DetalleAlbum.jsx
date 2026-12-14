@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { obtenerAlbum, obtenerEdicionesAlbum } from './api.js'
 import BotonEliminarAlbum from './BotonEliminarAlbum.jsx'
-import CrearEdicion from './CrearEdicion.jsx'
-import EditarEdicion from './EditarEdicion.jsx'
 import EliminarEdicion from './EliminarEdicion.jsx'
 
 const euros = new Intl.NumberFormat('es-ES', {
@@ -14,7 +12,6 @@ const euros = new Intl.NumberFormat('es-ES', {
 export default function DetalleAlbum() {
   const { id } = useParams()
   const [ficha, setFicha] = useState(null)
-  const [mostrarFormulario, setMostrarFormulario] = useState(false)
 
   useEffect(() => {
     let activo = true
@@ -106,14 +103,12 @@ export default function DetalleAlbum() {
                 Ediciones disponibles
               </h2>
 
-              <button
-                type="button"
-                aria-expanded={mostrarFormulario}
-                onClick={() => setMostrarFormulario(!mostrarFormulario)}
+              <Link
+                to={`/albums/${id}/ediciones/nueva`}
                 className="rounded-lg bg-green-800 px-4 py-2 text-white hover:bg-green-900"
               >
-                {mostrarFormulario ? 'Cancelar' : '+ Añadir edición'}
-              </button>
+                + Añadir edición
+              </Link>
             </div>
 
             <div className="overflow-x-auto rounded-lg">
@@ -149,10 +144,12 @@ export default function DetalleAlbum() {
                       <td className="p-3">
                         <div className="flex flex-wrap items-start gap-4">
 
-                          <EditarEdicion
-                            edicion={edicion}
-                            onActualizada={refrescarEdiciones}
-                          />
+                          <Link
+                            to={`/albums/${id}/ediciones/${edicion.id}/editar`}
+                            className="font-medium text-green-800 hover:underline"
+                          >
+                            Editar edición
+                          </Link>
 
                           <EliminarEdicion
                             edicion={edicion}
@@ -173,16 +170,6 @@ export default function DetalleAlbum() {
               <p className="mt-4 text-gray-600">
                 Este álbum todavía no tiene ediciones.
               </p>
-            )}
-
-            {mostrarFormulario && (
-              <CrearEdicion
-                albumId={ficha.album.id}
-                onCreada={async () => {
-                  await refrescarEdiciones()
-                  setMostrarFormulario(false)
-                }}
-              />
             )}
 
           </section>
