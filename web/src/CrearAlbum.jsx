@@ -3,7 +3,10 @@ import { Link, useNavigate } from 'react-router-dom'
 import { crearAlbum, actualizarAlbum } from './api.js'
 
 const estiloCampo =
-  'mt-2 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-100'
+  'w-full rounded-md border border-gray-300 bg-[#F6F6F6] px-4 py-3 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-100'
+
+const estiloFila =
+  'grid grid-cols-1 gap-2 sm:grid-cols-[200px_1fr] sm:items-center sm:gap-6'
 
 export default function CrearAlbum({ albumInicial = null }) {
   const navigate = useNavigate()
@@ -45,67 +48,113 @@ export default function CrearAlbum({ albumInicial = null }) {
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-10">
+    <main className="mx-auto max-w-7xl px-6 py-10">
 
-      <Link to={destino} className="font-medium text-green-800 hover:underline">
-        ← Volver
-      </Link>
+      <h1 className="text-3xl font-bold text-black">
+        {editando ? 'Editar álbum' : 'Nuevo álbum'}
+      </h1>
 
-      <section className="mt-6 rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
+      <form
+        onSubmit={guardar}
+        className="mt-10 max-w-5xl space-y-7 md:ml-8"
+      >
 
-        <h1 className="text-3xl font-bold text-green-900">
-          {editando ? 'Editar álbum' : 'Nuevo álbum'}
-        </h1>
-
-        <p className="mt-2 text-gray-600">
-          Completa la información del álbum.
-        </p>
-
-        <form onSubmit={guardar} className="mt-6 space-y-5">
-
-          <label className="block font-medium">
+        <label className={estiloFila}>
+          <span className="font-semibold text-black">
             Título
-            <input name="titulo" defaultValue={albumInicial?.titulo ?? ''} required className={estiloCampo} />
-          </label>
+          </span>
 
-          <label className="block font-medium">
+          <input
+            name="titulo"
+            defaultValue={albumInicial?.titulo ?? ''}
+            required
+            className={estiloCampo}
+          />
+        </label>
+
+        <label className={estiloFila}>
+          <span className="font-semibold text-black">
             Artista
-            <input name="artista" defaultValue={albumInicial?.artista ?? ''} required className={estiloCampo} />
-          </label>
+          </span>
 
-          <label className="block font-medium">
+          <input
+            name="artista"
+            defaultValue={albumInicial?.artista ?? ''}
+            required
+            className={estiloCampo}
+          />
+        </label>
+
+        <label className={estiloFila}>
+          <span className="font-semibold text-black">
             Año
-            <input name="anio" type="number" defaultValue={albumInicial?.anio ?? ''} required className={estiloCampo} />
-          </label>
+          </span>
 
-          <label className="block font-medium">
+          <input
+            name="anio"
+            type="number"
+            defaultValue={albumInicial?.anio ?? ''}
+            required
+            className={estiloCampo}
+          />
+        </label>
+
+        <label className={estiloFila}>
+          <span className="font-semibold text-black">
             Género
-            <input name="genero" defaultValue={albumInicial?.genero ?? ''} required className={estiloCampo} />
-          </label>
+          </span>
 
-          <label className="block font-medium">
-            URL de la portada (opcional)
-            <input name="portada_url" type="url" defaultValue={albumInicial?.portada_url ?? ''} className={estiloCampo} />
-          </label>
+          <input
+            name="genero"
+            defaultValue={albumInicial?.genero ?? ''}
+            required
+            className={estiloCampo}
+          />
+        </label>
 
-          {error && <p role="alert" className="text-red-700">{error}</p>}
+        <label className={estiloFila}>
+          <span className="font-semibold text-black">
+            URL de la portada
+          </span>
 
-          <div className="flex flex-wrap gap-3 pt-3">
-            <button
-              type="submit"
-              disabled={guardando}
-              className="rounded-lg bg-green-800 px-5 py-3 font-medium text-white hover:bg-green-900 disabled:opacity-60"
-            >
-              {guardando ? 'Guardando...' : editando ? 'Guardar cambios' : 'Crear álbum'}
-            </button>
+          <input
+            name="portada_url"
+            type="url"
+            defaultValue={albumInicial?.portada_url ?? ''}
+            className={estiloCampo}
+          />
+        </label>
 
-            <Link to={destino} className="rounded-lg bg-gray-100 px-5 py-3 font-medium hover:bg-gray-200">
-              Cancelar
-            </Link>
-          </div>
+        {error && (
+          <p role="alert" className="text-red-700 sm:ml-56">
+            {error}
+          </p>
+        )}
 
-        </form>
-      </section>
+        <div className="flex flex-wrap gap-4 pt-4 sm:ml-56">
+
+          <button
+            type="submit"
+            disabled={guardando}
+            className="w-44 rounded-md bg-[#166534] px-5 py-3 font-medium text-white hover:bg-green-900 disabled:opacity-60"
+          >
+            {guardando
+              ? 'Guardando...'
+              : editando
+                ? 'Guardar cambios'
+                : 'Crear álbum'}
+          </button>
+
+          <Link
+            to={destino}
+            className="w-44 rounded-md bg-gray-200 px-5 py-3 text-center font-medium text-black hover:bg-gray-300"
+          >
+            Cancelar
+          </Link>
+
+        </div>
+
+      </form>
     </main>
   )
 }

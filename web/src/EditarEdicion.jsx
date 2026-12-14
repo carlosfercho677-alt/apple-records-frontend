@@ -33,7 +33,7 @@ export default function EditarEdicion({ edicion, onActualizada }) {
       <button
         type="button"
         onClick={() => setEditando(true)}
-        className="mt-2 rounded bg-green-800 px-3 py-2 text-white"
+        className="font-medium text-green-800 hover:underline"
       >
         Editar edición
       </button>

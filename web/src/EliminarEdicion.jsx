@@ -26,14 +26,14 @@ export default function EliminarEdicion({ edicion, onEliminada }) {
   }
 
   return (
-    <div className="mt-2">
+    <div>
       <button
         type="button"
         onClick={borrar}
         disabled={eliminando}
-        className="rounded bg-red-700 px-3 py-2 text-white disabled:opacity-60"
+        className="font-medium text-red-700 hover:underline disabled:opacity-60"
       >
-        {eliminando ? 'Eliminando...' : 'Eliminar edición'}
+        {eliminando ? 'Eliminando...' : 'Eliminar'}
       </button>
 
       {error && <p role="alert" className="text-red-700">{error}</p>}

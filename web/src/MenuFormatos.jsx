@@ -15,17 +15,21 @@ export default function MenuFormatos() {
   const estiloEnlace = ({ isActive }) =>
     `rounded-lg px-4 py-2 transition-colors ${
       isActive
-        ? 'bg-green-800 text-white'
-        : 'text-gray-700 hover:bg-green-100'
+        ? 'text-white'
+        : 'text-white hover:text-[#84C225]'
     }`
 
   return (
-    <header className="border-b border-gray-200 bg-white shadow-sm">
+    <header className="bg-[#121212] text-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5">
 
         <NavLink to="/" className="flex items-center gap-3">
-          <span className="text-3xl">🍏</span>
-          <span className="text-2xl font-bold text-green-900">
+          <img
+  src="/logo.png"
+  alt="Logo Apple Records"
+  className="h-9 w-9 object-contain"
+/>
+          <span className="text-2xl font-bold text-[#84C225]">
             Apple Records
           </span>
         </NavLink>

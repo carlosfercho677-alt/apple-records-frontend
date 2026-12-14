@@ -4,45 +4,47 @@ export default function TarjetaAlbum({ album }) {
   return (
     <Link
       to={`/albums/${album.album_id ?? album.id}`}
-      className="group overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+      className="block rounded-lg bg-[#F6F6F6] p-4 transition hover:bg-gray-200"
     >
-      {album.portada_url ? (
-        <img
-          src={album.portada_url}
-          alt={`Portada de ${album.titulo}`}
-          className="aspect-square w-full object-cover"
-          loading="lazy"
-        />
-      ) : (
-        <div className="flex aspect-square items-center justify-center bg-green-50 text-5xl text-green-800">
-          ♫
-        </div>
-      )}
+      <div className="flex aspect-square items-center justify-center">
+        {album.portada_url ? (
+          <img
+            src={album.portada_url}
+            alt={album.titulo}
+            className="h-full w-full rounded-md object-contain"
+            loading="lazy"
+          />
+        ) : (
+          <span className="text-5xl text-green-800">♫</span>
+        )}
+      </div>
 
-      <div className="space-y-1 p-4">
-        <h2 className="text-lg font-bold text-gray-900">
+      <div className="mt-3">
+        <h2 className="text-lg font-bold text-black">
           {album.titulo}
         </h2>
 
-        <p className="text-gray-600">{album.artista}</p>
-        <p className="text-sm text-gray-500">{album.anio}</p>
+        <p className="text-sm text-gray-600">
+          {album.artista}
+        </p>
+
+        <p className="mt-1 text-sm text-gray-500">
+          {album.anio} {album.genero}
+        </p>
+
         {album.precio != null && (
-  <div className="mt-3">
-    <p className="text-xl font-bold text-green-800">
-      {Number(album.precio).toFixed(2).replace('.', ',')} €
-    </p>
+          <div className="mt-3">
+            <p className="font-bold text-green-800">
+              {Number(album.precio).toFixed(2).replace('.', ',')} €
+            </p>
 
-    <p className={`text-sm ${album.stock === 0 ? 'text-red-600' : 'text-gray-600'}`}>
-      {album.stock === 0
-        ? 'Agotado'
-        : `Stock disponible: ${album.stock}`}
-    </p>
-  </div>
-)}
-
-        <span className="mt-4 block rounded-lg bg-green-800 px-4 py-2 text-center text-sm font-medium text-white">
-          Ver detalles
-        </span>
+            <p className="text-sm text-gray-600">
+              {album.stock === 0
+                ? 'Agotado'
+                : `Stock: ${album.stock}`}
+            </p>
+          </div>
+        )}
       </div>
     </Link>
   )
