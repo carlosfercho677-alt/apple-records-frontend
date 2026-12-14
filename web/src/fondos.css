@@ -18,14 +18,8 @@
 [data-fondo="nuevo"]    { --tonos: #fbf2eb, #f8e9de 60%, #f2decf; }
 [data-fondo="editar"]   { --tonos: #fbf6e7, #f7efd6 60%, #f2e6c6; }
 
-/* Las ediciones se gestionan sin salir del detalle del álbum. */
-[data-fondo="detalle"]:has([data-edicion="crear"]) {
-  --tonos: #f3f3f3, #ebebed 60%, #dfe0e3;
-}
-
-[data-fondo="detalle"]:has([data-edicion="editar"]) {
-  --tonos: #f3f0f8, #ece7f4 60%, #e3ddee;
-}
+[data-fondo="nueva-edicion"] { --tonos: #f3f3f3, #ebebed 60%, #dfe0e3; }
+[data-fondo="editar-edicion"] { --tonos: #f3f0f8, #ece7f4 60%, #e3ddee; }
 
 /* En el flujo de la página: no tapa los controles ni las últimas tarjetas. */
 .paso-de-cebra {

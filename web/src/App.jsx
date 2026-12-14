@@ -5,6 +5,7 @@ import MenuFormatos from './MenuFormatos.jsx'
 import PaginaFormato from './PaginaFormato.jsx'
 import CrearAlbum from './CrearAlbum.jsx'
 import EditarAlbum from './EditarAlbum.jsx'
+import PaginaEdicion from './PaginaEdicion.jsx'
 import './fondos.css'
 
 function Pantalla({ fondo, children }) {
@@ -26,6 +27,12 @@ export default function App() {
         <Route path="/albums/nuevo" element={<Pantalla fondo="nuevo"><CrearAlbum /></Pantalla>} />
         <Route path="/albums/:id" element={<Pantalla fondo="detalle"><DetalleAlbum /></Pantalla>} />
         <Route path="/albums/:id/editar" element={<Pantalla fondo="editar"><EditarAlbum /></Pantalla>} />
+        <Route path="/albums/:id/ediciones/nueva" element={
+          <Pantalla fondo="nueva-edicion"><PaginaEdicion /></Pantalla>
+        } />
+        <Route path="/albums/:id/ediciones/:edicionId/editar" element={
+          <Pantalla fondo="editar-edicion"><PaginaEdicion /></Pantalla>
+        } />
       </Routes>
     </BrowserRouter>
   )
