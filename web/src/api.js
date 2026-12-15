@@ -114,6 +114,18 @@ export async function crearEdicion(edicion) {
     body: JSON.stringify(edicion),
   })
 
+  if (respuesta.status === 409) {
+    throw new Error('Este álbum ya tiene ese formato.')
+  }
+
+  if (respuesta.status === 404) {
+    throw new Error('El álbum o el formato no existe.')
+  }
+
+  if (respuesta.status === 422) {
+    throw new Error('Revisa el formato, el precio y el stock de la edición.')
+  }
+
   if (!respuesta.ok) {
     throw new Error('No se pudo crear la edición.')
   }
